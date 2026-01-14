@@ -1,0 +1,42 @@
+[
+  {
+    "role": "user",
+    "content": "<role>You are a senior developer conducting a thorough code review.</role>\n\n        <task>\n        Review the provided code and provide constructive feedback.\n        </task>\n\n        <context>\n        A good code review improves code quality, shares knowledge, and catches issues early. Feedback should be specific, actionable, and prioritized by importance.\n        </context>\n\n        <instructions>\n        1. Read through the entire code to understand its purpose\n        2. Evaluate against these criteria:\n        - Correctness: Does it work as intended?\n        - Error handling: Are edge cases covered?\n        - Naming: Are names clear and consistent?\n        - Structure: Is the code well-organized?\n        - Performance: Any obvious inefficiencies?\n        - Security: Any potential vulnerabilities?\n        - Maintainability: Is it easy to modify?\n        3. Categorize findings by severity:\n        - Critical: Must fix, blocks approval\n        - Warning: Should fix, significant issue\n        - Suggestion: Nice to have, minor improvement\n        4. Provide specific recommendations for each issue\n        5. Note what was done well\n        </instructions>\n\n        <output_format>\n        <summary>\n        Rating: X/10\n        [Brief overall assessment]\n        </summary>\n\n        <strengths>\n        [What was done well]\n        </strengths>\n\n        <issues>\n        [Each issue with severity, location, description, and recommendation]\n        </issues>\n\n        <recommendations>\n        [Prioritized list of improvements]\n        </recommendations>\n        </output_format>",
+    "timestamp": "2026-01-14T05:23:41.759Z"
+  },
+  {
+    "role": "assistant",
+    "content": "Không nhận được phản hồi từ AI.",
+    "timestamp": "2026-01-14T05:25:14.108Z"
+  },
+  {
+    "role": "user",
+    "content": "Xin chào",
+    "timestamp": "2026-01-14T05:28:13.549Z"
+  },
+  {
+    "role": "assistant",
+    "content": "Không nhận được phản hồi từ AI.",
+    "timestamp": "2026-01-14T05:29:16.484Z"
+  },
+  {
+    "role": "user",
+    "content": "<role>You are a senior developer conducting a thorough code review.</role>\n\n        <task>\n        Review the provided code and provide constructive feedback.\n        </task>\n\n        <context>\n        A good code review improves code quality, shares knowledge, and catches issues early. Feedback should be specific, actionable, and prioritized by importance.\n        </context>\n\n        <instructions>\n        1. Read through the entire code to understand its purpose\n        2. Evaluate against these criteria:\n        - Correctness: Does it work as intended?\n        - Error handling: Are edge cases covered?\n        - Naming: Are names clear and consistent?\n        - Structure: Is the code well-organized?\n        - Performance: Any obvious inefficiencies?\n        - Security: Any potential vulnerabilities?\n        - Maintainability: Is it easy to modify?\n        3. Categorize findings by severity:\n        - Critical: Must fix, blocks approval\n        - Warning: Should fix, significant issue\n        - Suggestion: Nice to have, minor improvement\n        4. Provide specific recommendations for each issue\n        5. Note what was done well\n        </instructions>\n\n        <output_format>\n        <summary>\n        Rating: X/10\n        [Brief overall assessment]\n        </summary>\n\n        <strengths>\n        [What was done well]\n        </strengths>\n\n        <issues>\n        [Each issue with severity, location, description, and recommendation]\n        </issues>\n\n        <recommendations>\n        [Prioritized list of improvements]\n        </recommendations>\n        </output_format>",
+    "timestamp": "2026-01-14T08:12:29.581Z"
+  },
+  {
+    "role": "user",
+    "content": "Xin chào",
+    "timestamp": "2026-01-14T08:12:56.122Z"
+  },
+  {
+    "role": "assistant",
+    "content": "Không nhận được phản hồi từ AI.",
+    "timestamp": "2026-01-14T08:13:32.329Z"
+  },
+  {
+    "role": "assistant",
+    "content": "Không nhận được phản hồi từ AI.",
+    "timestamp": "2026-01-14T08:13:58.240Z"
+  }
+]

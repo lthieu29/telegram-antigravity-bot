@@ -1,0 +1,22 @@
+{
+  "messagesReceived": 4,
+  "messagesSent": 4,
+  "errorsCount": 0,
+  "reconnectCount": 0,
+  "cancelledRequests": 1,
+  "responseTimes": [
+    92356,
+    62937,
+    62754,
+    62120
+  ],
+  "avgResponseTime": 70042,
+  "lastActivity": "2026-01-14T08:12:56.121Z",
+  "cdpConnections": 0,
+  "commandUsage": {
+    "start": 5,
+    "folders": 5,
+    "review": 2,
+    "context": 1
+  }
+}

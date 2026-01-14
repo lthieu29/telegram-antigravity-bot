@@ -1,10 +1,13 @@
 /**
- * Antigravity Bridge - CDP Connection Module
+ * Antigravity Bridge - CDP Connection Module (Enhanced)
  * Kết nối và giao tiếp với Antigravity IDE qua Chrome DevTools Protocol
+ * 
+ * Ported from AntiBridge with noise filtering
  */
 
 const puppeteer = require('puppeteer-core');
 const config = require('./config');
+const logger = require('./logger');
 
 class AntigravityBridge {
     constructor() {
@@ -12,6 +15,175 @@ class AntigravityBridge {
         this.page = null;
         this.isConnected = false;
         this.lastResponseText = '';
+        
+        // Cancellation support
+        this.isCancelled = false;
+        
+        // Auto-reconnect settings
+        this.autoReconnect = true;
+        this.reconnectAttempts = 0;
+        this.maxReconnectAttempts = 3;
+        this.reconnectDelay = 2000; // ms
+
+        // ========== NOISE PATTERNS: Loại bỏ model names và UI elements ==========
+        this.NOISE_PATTERNS = [
+            // Model names
+            /^GPT-?OS{1,2}\s+\d+\w*\s*\([^)]+\)\s*$/i,
+            /^Claude\s+\d+(\.\d+)?\s*\w*\s*(\([^)]+\))?\s*$/i,
+            /^Gemini\s+\d+(\.\d+)?\s*\w*\s*(\([^)]+\))?\s*$/i,
+            /^Llama\s+\d+(\.\d+)?\s*\w*\s*$/i,
+            /^GPT-?4[ov]?\s*(-turbo|-mini)?\s*$/i,
+            /^o[123]-?(mini|preview)?\s*$/i,
+            /^Anthropic\s+/i,
+            /^Mistral\s+/i,
+            /^DeepSeek\s+/i,
+            /Claude Opus/i,
+            /Claude Sonnet/i,
+            /Gemini \d+ Pro/i,
+
+            // UI Labels
+            /^AI may make mistakes/i,
+            /^Double-check all generated code/i,
+            /^Agent will execute tasks directly/i,
+            /^Agent can plan before executing/i,
+            /^Use for (simple|deep|complex)/i,
+            /^Conversation mode$/i,
+            /^Ask anything/i,
+            /^Ctrl\+[A-Z]/i,
+            /^@ to mention/i,
+            /^\/ for workflows$/i,
+
+            // Model selector dropdown
+            /Add\s*context/i,
+            /^Images$/i,
+            /^Mentions$/i,
+            /^Workflows$/i,
+            /^Planning$/i,
+            /^Fast$/i,
+            /^Model$/i,
+            /^New$/i,
+            /^Claude.*\(Thinking\)\s*$/i,
+            /^Claude Sonnet[\s\d.]*$/i,
+            /^Claude Opus[\s\d.]*$/i,
+            /^Gemini\s*\d+[\s\w()]*$/i,
+            /^GPT-OSS[\s\d\w()]*$/i,
+            /^\s*\(High\)\s*$|^\s*\(Low\)\s*$|^\s*\(Medium\)\s*$/i,
+            /Nhập lệnh cho AI agent/i,
+
+            // Conversation titles
+            /^Synchronize Server/i,
+            /^Implementing Chat/i,
+            /^Debug Antigravity/i,
+            /^Fixing (Chat|Noise|Mobile)/i,
+            /^Testing (Mobile|Remote|Server)/i,
+
+            // File paths
+            /^[a-zA-Z]:\\[^<>:"|?*]+$/,
+            /^\/[^<>:"|?*]+$/,
+
+            // Folder segments
+            /^\.agent\\?$/i,
+            /^\\+$/,
+            /^workflows?$/i,
+            /^scripts?$/i,
+            /^backend$/i,
+            /^frontend$/i,
+            /^node_modules$/i,
+            /^[a-zA-Z0-9_-]+\\$/,
+
+            // UI elements
+            /^(Accept|Reject|Cancel|Submit|Send|Gửi|Hủy|Copy|Edit|Delete)$/i,
+            /^(Yes|No|OK|Done|Close|Đóng|Xác nhận)$/i,
+            /^\d+\s*(tokens?|words?|chars?)\s*$/i,
+            /^Model:?\s*$/i,
+            /^Response:?\s*$/i,
+            /^Thinking\.{0,3}$/i,
+            /^Loading\.{0,3}$/i,
+            /^Generating\.{0,3}$/i,
+            /^Thinking for \d+s$/i,
+            /^Progress Updates$/i,
+            /^Show items analyzed$/i,
+            /^\d+ Files With Changes$/i,
+            /^Error while editing$/i,
+            /^Auto-proceeded by/i,
+        ];
+
+        // Minimum content length
+        this.MIN_RESPONSE_LENGTH = 50;
+    }
+
+    /**
+     * Kiểm tra text có phải noise không
+     */
+    isNoise(text) {
+        if (!text || text.length < this.MIN_RESPONSE_LENGTH) {
+            logger.debug(`isNoise: Too short (${text?.length || 0} chars)`);
+            return true;
+        }
+
+        const trimmed = text.trim();
+
+        // Check against noise patterns
+        for (const pattern of this.NOISE_PATTERNS) {
+            if (pattern.test(trimmed)) {
+                logger.debug(`isNoise: Matched pattern ${pattern.toString()}`);
+                logger.debug(`isNoise: Text was: "${trimmed.substring(0, 100)}..."`);
+                return true;
+            }
+        }
+
+        // Check if text starts with model name indicators (common in UI)
+        const modelStarts = ['Claude', 'Gemini', 'GPT', 'Llama', 'Mistral', 'DeepSeek'];
+        for (const model of modelStarts) {
+            if (trimmed.startsWith(model) && trimmed.length < 100) {
+                logger.debug(`isNoise: Starts with model name ${model}`);
+                return true;
+            }
+        }
+
+        // Check if mostly model keywords
+        const modelKeywords = ['Claude', 'Gemini', 'GPT', 'Opus', 'Sonnet', 'Pro', 'Flash', 'Thinking', 'High', 'Medium', 'Low'];
+        let modelCount = 0;
+        for (const kw of modelKeywords) {
+            if (trimmed.includes(kw)) modelCount++;
+        }
+        if (modelCount >= 3 && trimmed.length < 300) {
+            return true;
+        }
+
+        return false;
+    }
+
+    /**
+     * Làm sạch text response
+     */
+    cleanResponse(text) {
+        if (!text) return '';
+
+        let cleaned = text;
+
+        // Remove model name prefixes
+        const prefixPatterns = [
+            /^(Claude|Gemini|GPT|Anthropic|DeepSeek|Mistral)[^\n]*\n+/i,
+            /^(Thinking|Loading|Generating)\.{0,3}\s*\n*/i,
+        ];
+
+        for (const pattern of prefixPatterns) {
+            cleaned = cleaned.replace(pattern, '');
+        }
+
+        // Remove UI noise at the start
+        const uiPrefixes = [
+            /^Add context\s*\n*/i,
+            /^Images\s+Mentions\s+Workflows\s*/i,
+            /^Planning\s+Fast\s+Model\s*/i,
+        ];
+
+        for (const pattern of uiPrefixes) {
+            cleaned = cleaned.replace(pattern, '');
+        }
+
+        return cleaned.trim();
     }
 
     /**
@@ -20,7 +192,7 @@ class AntigravityBridge {
     async connect() {
         if (this.isConnected) return true;
 
-        console.log(`🔌 Đang kết nối đến Antigravity tại ${config.cdpUrl}...`);
+        logger.info(`Connecting to Antigravity at ${config.cdpUrl}...`);
 
         try {
             // Lấy WebSocket endpoint
@@ -28,7 +200,7 @@ class AntigravityBridge {
             const versionData = await versionRes.json();
             const wsEndpoint = versionData.webSocketDebuggerUrl;
 
-            console.log(`📡 WebSocket endpoint: ${wsEndpoint}`);
+            logger.info(`WebSocket endpoint: ${wsEndpoint}`);
 
             // Kết nối Puppeteer
             this.browser = await puppeteer.connect({
@@ -36,14 +208,14 @@ class AntigravityBridge {
                 defaultViewport: null
             });
 
-            // Tìm page Antigravity (ưu tiên workbench, không chọn Launchpad)
+            // Tìm page Antigravity
             const pages = await this.browser.pages();
-            console.log(`📄 Tìm thấy ${pages.length} pages`);
+            logger.info(`Found ${pages.length} pages`);
 
             for (const page of pages) {
                 const title = await page.title().catch(() => '');
                 const url = page.url();
-                console.log(`   - "${title}": ${url.substring(0, 50)}...`);
+                logger.debug(`Page: "${title}" - ${url.substring(0, 50)}...`);
 
                 if (url.includes('about:blank') || url.includes('devtools')) continue;
                 if (title.includes('Launchpad')) continue;
@@ -60,22 +232,78 @@ class AntigravityBridge {
 
             if (this.page) {
                 this.isConnected = true;
-                console.log('✅ Đã kết nối Antigravity thành công!');
+                this.reconnectAttempts = 0; // Reset on success
+                
+                // Setup connection lost handler
+                this.browser.on('disconnected', () => {
+                    logger.warn('CDP disconnected!');
+                    this.isConnected = false;
+                    if (this.autoReconnect) {
+                        this.tryReconnect();
+                    }
+                });
+                
+                logger.info('Connected to Antigravity successfully!');
                 return true;
             } else {
-                throw new Error('Không tìm thấy page Antigravity');
+                throw new Error('No Antigravity page found');
             }
 
         } catch (err) {
-            console.error('❌ Lỗi kết nối:', err.message);
+            logger.error('Connection error:', err.message);
             this.isConnected = false;
             return false;
         }
     }
 
     /**
+     * Try to reconnect after connection lost
+     */
+    async tryReconnect() {
+        if (this.reconnectAttempts >= this.maxReconnectAttempts) {
+            logger.error(`Max reconnect attempts (${this.maxReconnectAttempts}) reached`);
+            return false;
+        }
+
+        this.reconnectAttempts++;
+        logger.info(`Reconnect attempt ${this.reconnectAttempts}/${this.maxReconnectAttempts}...`);
+
+        await new Promise(r => setTimeout(r, this.reconnectDelay));
+        
+        // Clean up old connection
+        this.browser = null;
+        this.page = null;
+        
+        const connected = await this.connect();
+        if (connected) {
+            logger.info('Reconnected successfully!');
+            // Emit reconnect event (for metrics)
+            try {
+                const metrics = require('./metrics');
+                metrics.reconnect();
+            } catch (e) {}
+        }
+        return connected;
+    }
+
+    /**
+     * Cancel current operation
+     */
+    cancel() {
+        this.isCancelled = true;
+        logger.info('Operation cancelled by user');
+    }
+
+    /**
+     * Reset cancel flag
+     */
+    resetCancel() {
+        this.isCancelled = false;
+    }
+
+    /**
      * Gửi tin nhắn đến Antigravity chat
-     * @param {string} text - Nội dung tin nhắn
+     * Sử dụng insertText để tránh lỗi newline và trigger React properly
      */
     async sendMessage(text) {
         if (!this.isConnected) {
@@ -83,10 +311,13 @@ class AntigravityBridge {
             if (!connected) return false;
         }
 
-        console.log(`📝 Gửi tin nhắn: "${text.substring(0, 50)}..."`);
+        // Replace newlines with space to prevent multiple messages
+        const sanitizedText = text.replace(/\n+/g, ' ').trim();
+        
+        logger.info(`Sending message: "${sanitizedText.substring(0, 50)}..."`);
+        logger.debug(`Original length: ${text.length}, sanitized: ${sanitizedText.length}`);
 
         try {
-            // Tìm iframe chứa chat input
             const frames = this.page.frames();
 
             for (const frame of frames) {
@@ -95,118 +326,175 @@ class AntigravityBridge {
                 if (!frameUrl.includes('extension')) continue;
 
                 try {
-                    // Tìm input element
                     const input = await frame.$('textarea, [contenteditable="true"], [role="textbox"]');
                     if (!input) continue;
 
-                    console.log('✅ Tìm thấy input trong iframe');
+                    logger.info('Found input in iframe');
 
-                    // Clear và nhập text
-                    await input.click({ clickCount: 3 }); // Select all
-                    await this.page.keyboard.press('Backspace');
-                    await input.type(text, { delay: 10 });
+                    // Focus the input
+                    await input.focus();
+                    await input.click();
                     
-                    // Nhấn Enter để gửi
+                    // Clear existing content
+                    await this.page.keyboard.down('Control');
+                    await this.page.keyboard.press('a');
+                    await this.page.keyboard.up('Control');
+                    await this.page.keyboard.press('Backspace');
+                    
+                    // Use insertText - this triggers React properly
+                    await this.page.keyboard.insertText(sanitizedText);
+                    
+                    logger.debug('Text inserted via insertText');
+                    
+                    // Small delay
+                    await new Promise(r => setTimeout(r, 200));
+                    
+                    // Press Enter to send
                     await this.page.keyboard.press('Enter');
 
-                    console.log('✅ Đã gửi tin nhắn!');
+                    logger.info('Message sent!');
 
-                    // Lưu lại text hiện tại để so sánh response mới
                     this.lastResponseText = await this.getLatestResponse();
-
                     return true;
 
                 } catch (frameErr) {
-                    // Frame này không có input, thử frame khác
+                    logger.debug(`Frame error: ${frameErr.message}`);
                 }
             }
 
-            console.log('⚠️ Không tìm thấy input trong bất kỳ iframe nào');
+            logger.warn('No input found in any iframe');
             return false;
 
         } catch (err) {
-            console.error('❌ Lỗi gửi tin nhắn:', err.message);
+            logger.error('Send message error:', err.message);
             return false;
         }
     }
 
     /**
-     * Lấy response mới nhất từ AI
+     * Lấy response mới nhất từ AI (với noise filtering)
      */
     async getLatestResponse() {
-        if (!this.page) return null;
+        if (!this.page) {
+            logger.debug('getLatestResponse: No page');
+            return null;
+        }
 
         try {
             const frames = this.page.frames();
+            logger.debug(`getLatestResponse: Found ${frames.length} frames`);
 
             for (const frame of frames) {
                 const frameUrl = frame.url();
                 if (!frameUrl || !frameUrl.includes('extension')) continue;
 
+                logger.debug(`getLatestResponse: Checking frame ${frameUrl.substring(0, 80)}...`);
+
                 try {
-                    const response = await frame.evaluate(() => {
-                        // Tìm các message containers
+                    const result = await frame.evaluate(() => {
                         const selectors = [
                             '[class*="message"]',
                             '[class*="response"]',
                             '[class*="assistant"]',
-                            '[class*="content"]'
+                            '[class*="content"]',
+                            '[class*="turn-"]',
+                            '[class*="conversation"]',
+                            '.prose',
+                            'article'
                         ];
 
                         const seenTexts = new Set();
-                        let latestText = '';
-                        let maxLen = 0;
+                        const candidates = [];
+                        let debugInfo = { checked: 0, skipped: 0, found: 0 };
 
                         for (const selector of selectors) {
-                            document.querySelectorAll(selector).forEach(el => {
-                                const className = el.className?.toLowerCase?.() || '';
-                                
-                                // Skip UI elements
-                                if (className.includes('input')) return;
-                                if (className.includes('menu')) return;
-                                if (className.includes('dropdown')) return;
-                                if (className.includes('sidebar')) return;
+                            try {
+                                document.querySelectorAll(selector).forEach(el => {
+                                    debugInfo.checked++;
+                                    const className = el.className?.toLowerCase?.() || '';
 
-                                const text = el.innerText?.trim() || '';
-                                if (text.length < 30) return;
+                                    // Skip UI elements
+                                    if (className.includes('input')) { debugInfo.skipped++; return; }
+                                    if (className.includes('menu')) { debugInfo.skipped++; return; }
+                                    if (className.includes('dropdown')) { debugInfo.skipped++; return; }
+                                    if (className.includes('sidebar')) { debugInfo.skipped++; return; }
+                                    if (className.includes('toolbar')) { debugInfo.skipped++; return; }
+                                    if (className.includes('header')) { debugInfo.skipped++; return; }
+                                    if (className.includes('footer')) { debugInfo.skipped++; return; }
+                                    if (className.includes('modal')) { debugInfo.skipped++; return; }
+                                    if (className.includes('tooltip')) { debugInfo.skipped++; return; }
+                                    if (className.includes('picker')) { debugInfo.skipped++; return; }
+                                    if (className.includes('select')) { debugInfo.skipped++; return; }
+                                    if (className.includes('empty-pane')) { debugInfo.skipped++; return; }
 
-                                // Lấy text dài nhất
-                                if (text.length > maxLen && !seenTexts.has(text)) {
-                                    maxLen = text.length;
-                                    latestText = text;
-                                    seenTexts.add(text);
-                                }
-                            });
+                                    const text = el.innerText?.trim() || '';
+                                    if (text.length < 30) { debugInfo.skipped++; return; }
+
+                                    // Dedupe
+                                    const key = text.substring(0, 100) + text.length;
+                                    if (seenTexts.has(key)) { debugInfo.skipped++; return; }
+                                    seenTexts.add(key);
+
+                                    debugInfo.found++;
+                                    candidates.push({
+                                        text: text,
+                                        len: text.length,
+                                        isAssistant: className.includes('assistant') || 
+                                                     className.includes('response') ||
+                                                     className.includes('ai')
+                                    });
+                                });
+                            } catch (e) {}
                         }
 
-                        return latestText;
+                        // Sort: prefer assistant messages, then longest
+                        candidates.sort((a, b) => {
+                            if (a.isAssistant !== b.isAssistant) {
+                                return a.isAssistant ? -1 : 1;
+                            }
+                            return b.len - a.len;
+                        });
+
+                        return {
+                            text: candidates.length > 0 ? candidates[0].text : null,
+                            debug: debugInfo,
+                            candidateCount: candidates.length
+                        };
                     });
 
-                    if (response && response.length > 30) {
-                        return response;
+                    logger.debug(`getLatestResponse: checked=${result.debug.checked}, skipped=${result.debug.skipped}, found=${result.debug.found}, candidates=${result.candidateCount}`);
+
+                    if (result.text && result.text.length > 30) {
+                        // Apply noise filter
+                        if (!this.isNoise(result.text)) {
+                            logger.debug(`getLatestResponse: Found valid response (${result.text.length} chars)`);
+                            return this.cleanResponse(result.text);
+                        } else {
+                            logger.debug('getLatestResponse: Response was noise, skipping');
+                        }
                     }
                 } catch (e) {
-                    // Frame evaluation failed
+                    logger.debug(`getLatestResponse: Frame eval error: ${e.message}`);
                 }
             }
         } catch (err) {
-            console.error('❌ Lỗi lấy response:', err.message);
+            logger.error('Get response error:', err.message);
         }
 
+        logger.debug('getLatestResponse: No valid response found');
         return null;
     }
 
     /**
      * Chờ response mới từ AI
-     * @param {number} timeout - Thời gian chờ tối đa (ms)
      */
     async waitForResponse(timeout = config.responseTimeout) {
-        console.log(`⏳ Đang chờ phản hồi từ AI (max ${timeout / 1000}s)...`);
+        logger.info(`Waiting for AI response (max ${timeout / 1000}s)...`);
 
         const startTime = Date.now();
         let lastContent = this.lastResponseText;
         let stableCount = 0;
-        const STABLE_THRESHOLD = 4; // Chờ 4 chu kỳ ổn định (2 giây)
+        const STABLE_THRESHOLD = 4;
 
         while (Date.now() - startTime < timeout) {
             await new Promise(r => setTimeout(r, config.pollInterval));
@@ -215,25 +503,94 @@ class AntigravityBridge {
 
             if (!currentContent) continue;
 
-            // Nếu content mới khác với trước đó
+            // Skip if noise
+            if (this.isNoise(currentContent)) {
+                logger.debug('Skipping noise content');
+                continue;
+            }
+
             if (currentContent !== lastContent && currentContent !== this.lastResponseText) {
                 lastContent = currentContent;
-                stableCount = 0; // Reset counter
-                console.log(`📝 Content đang thay đổi... (${currentContent.length} chars)`);
+                stableCount = 0;
+                logger.debug(`Content changing... (${currentContent.length} chars)`);
             } else if (currentContent.length > 30 && currentContent !== this.lastResponseText) {
                 stableCount++;
-                console.log(`⏸️ Content ổn định ${stableCount}/${STABLE_THRESHOLD}`);
+                logger.debug(`Content stable ${stableCount}/${STABLE_THRESHOLD}`);
 
                 if (stableCount >= STABLE_THRESHOLD) {
-                    console.log('✅ Phản hồi hoàn tất!');
+                    logger.info('Response complete!');
                     this.lastResponseText = currentContent;
-                    return currentContent;
+                    return this.cleanResponse(currentContent);
                 }
             }
         }
 
-        console.log('⚠️ Timeout - trả về content hiện tại');
-        return lastContent || 'Không nhận được phản hồi từ AI.';
+        logger.warn('Timeout - returning current content');
+        const result = lastContent || 'Không nhận được phản hồi từ AI.';
+        return this.cleanResponse(result);
+    }
+
+    /**
+     * Chờ response với streaming callback
+     * @param {Function} onChunk - Callback(content, isComplete)
+     * @param {number} timeout - Timeout in ms
+     */
+    async waitForResponseStreaming(onChunk, timeout = config.responseTimeout) {
+        logger.info(`Waiting for AI response with streaming (max ${timeout / 1000}s)...`);
+
+        const startTime = Date.now();
+        let lastContent = this.lastResponseText;
+        let stableCount = 0;
+        const STABLE_THRESHOLD = 4;
+        let lastEmitLength = 0;
+
+        while (Date.now() - startTime < timeout) {
+            await new Promise(r => setTimeout(r, config.pollInterval));
+
+            const currentContent = await this.getLatestResponse();
+
+            if (!currentContent) continue;
+
+            // Skip if noise
+            if (this.isNoise(currentContent)) continue;
+
+            // Emit chunk if content changed
+            if (currentContent !== lastContent && currentContent !== this.lastResponseText) {
+                lastContent = currentContent;
+                stableCount = 0;
+
+                // Only emit if content grew significantly
+                if (currentContent.length > lastEmitLength + 20) {
+                    try {
+                        await onChunk(this.cleanResponse(currentContent), false);
+                        lastEmitLength = currentContent.length;
+                    } catch (e) {
+                        logger.error('Streaming callback error:', e.message);
+                    }
+                }
+            } else if (currentContent.length > 30 && currentContent !== this.lastResponseText) {
+                stableCount++;
+
+                if (stableCount >= STABLE_THRESHOLD) {
+                    logger.info('Response complete!');
+                    this.lastResponseText = currentContent;
+                    const finalContent = this.cleanResponse(currentContent);
+                    try {
+                        await onChunk(finalContent, true);
+                    } catch (e) {
+                        logger.error('Final callback error:', e.message);
+                    }
+                    return finalContent;
+                }
+            }
+        }
+
+        logger.warn('Timeout - returning current content');
+        const result = this.cleanResponse(lastContent || 'Không nhận được phản hồi từ AI.');
+        try {
+            await onChunk(result, true);
+        } catch (e) {}
+        return result;
     }
 
     /**
@@ -245,7 +602,7 @@ class AntigravityBridge {
             this.browser = null;
             this.page = null;
             this.isConnected = false;
-            console.log('👋 Đã ngắt kết nối Antigravity');
+            logger.info('Disconnected from Antigravity');
         }
     }
 }

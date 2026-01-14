@@ -1,12 +1,17 @@
 {
     "name": "telegram-antigravity-bot",
-    "version": "1.0.0",
+    "version": "2.1.0",
     "description": "Telegram bot to communicate with Antigravity IDE via CDP",
     "main": "src/index.js",
     "scripts": {
         "start": "node src/index.js",
         "dev": "node --watch src/index.js",
-        "antigravity": "antigravity --remote-debugging-port=9000"
+        "pm2:start": "pm2 start ecosystem.config.js",
+        "pm2:stop": "pm2 stop telegram-antigravity",
+        "pm2:restart": "pm2 restart telegram-antigravity",
+        "pm2:logs": "pm2 logs telegram-antigravity",
+        "pm2:status": "pm2 status",
+        "antigravity": "/usr/bin/antigravity --remote-debugging-port=9000"
     },
     "dependencies": {
         "dotenv": "^16.4.5",
