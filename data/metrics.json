@@ -1,22 +1,27 @@
 {
-  "messagesReceived": 4,
-  "messagesSent": 4,
+  "messagesReceived": 9,
+  "messagesSent": 8,
   "errorsCount": 0,
-  "reconnectCount": 0,
+  "reconnectCount": 7,
   "cancelledRequests": 1,
   "responseTimes": [
     92356,
     62937,
     62754,
-    62120
+    62120,
+    15701,
+    13477,
+    15514,
+    64680
   ],
-  "avgResponseTime": 70042,
-  "lastActivity": "2026-01-14T08:12:56.121Z",
-  "cdpConnections": 0,
+  "avgResponseTime": 48692,
+  "lastActivity": "2026-01-17T17:00:42.871Z",
+  "cdpConnections": 7,
   "commandUsage": {
-    "start": 5,
-    "folders": 5,
+    "start": 10,
+    "folders": 10,
     "review": 2,
-    "context": 1
+    "context": 1,
+    "explain": 3
   }
 }

@@ -104,10 +104,21 @@ class Launcher {
 
     /**
      * Kill existing Antigravity processes
+     * Cross-platform: Windows uses taskkill, Linux uses pkill
      */
     async killExisting() {
         return new Promise((resolve) => {
-            const kill = spawn('pkill', ['-f', 'antigravity']);
+            const isWindows = process.platform === 'win32';
+            let kill;
+            
+            if (isWindows) {
+                // Windows: taskkill /F /IM antigravity.exe
+                kill = spawn('taskkill', ['/F', '/IM', 'antigravity.exe'], { shell: true });
+            } else {
+                // Linux/Mac: pkill -f antigravity
+                kill = spawn('pkill', ['-f', 'antigravity']);
+            }
+            
             kill.on('close', () => {
                 logger.info('Killed existing Antigravity processes');
                 setTimeout(resolve, 1000);
@@ -153,15 +164,19 @@ class Launcher {
         logger.info(`Launching Antigravity with folder: ${folderPath}`);
         
         try {
+            const isWindows = process.platform === 'win32';
+            const spawnOptions = isWindows 
+                ? { shell: true, windowsHide: false }  // Windows: use shell for .cmd files
+                : { detached: true, stdio: 'ignore' }; // Linux: detach process
+            
             this.antigravityProcess = spawn(antigravityPath, [
                 `--remote-debugging-port=${this.cdpPort}`,
                 folderPath
-            ], {
-                detached: true,
-                stdio: 'ignore'
-            });
+            ], spawnOptions);
 
-            this.antigravityProcess.unref();
+            if (!isWindows) {
+                this.antigravityProcess.unref();
+            }
             logger.info(`Antigravity spawned with PID: ${this.antigravityProcess.pid}`);
 
             // Wait for CDP

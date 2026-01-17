@@ -6,7 +6,7 @@
 
 CDP_PORT=9000
 HEALTH_PORT=8080
-ANTIGRAVITY_PATH="/usr/bin/antigravity"
+ANTIGRAVITY_PATH="C:\Users\lehie\AppData\Local\Programs\Antigravity\bin\antigravity"
 MAX_WAIT=15  # seconds to wait for CDP
 
 echo "╔════════════════════════════════════════════════════════════╗"

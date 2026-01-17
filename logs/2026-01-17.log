@@ -1,0 +1,513 @@
+[2026-01-17T17:00:12.256Z] [INFO] Loaded 15 messages from history
+[2026-01-17T17:00:12.259Z] [INFO] Starting Telegram-Antigravity Bridge...
+[2026-01-17T17:00:12.259Z] [INFO] Workspace Path: D:\Project
+[2026-01-17T17:00:12.260Z] [INFO] Antigravity Path: C:\Users\lehie\AppData\Local\Programs\Antigravity\bin\antigravity.cmd
+[2026-01-17T17:00:12.268Z] [INFO] Bot started successfully
+[2026-01-17T17:00:12.284Z] [INFO] Health check server running on http://localhost:8080
+[2026-01-17T17:00:13.112Z] [INFO] Bot commands registered with Telegram
+[2026-01-17T17:00:13.138Z] [INFO] Startup notification sent to Telegram
+[2026-01-17T17:00:16.192Z] [INFO] /start from 5778225284
+[2026-01-17T17:00:17.713Z] [INFO] /folders from 5778225284
+[2026-01-17T17:00:17.715Z] [INFO] Listing folders in: D:\Project
+[2026-01-17T17:00:17.716Z] [INFO] Found 21 folders
+[2026-01-17T17:00:19.807Z] [INFO] Opening folder: Zalo
+[2026-01-17T17:00:20.228Z] [INFO] Launching Antigravity with folder: D:\Project\Zalo
+[2026-01-17T17:00:20.239Z] [INFO] Antigravity spawned with PID: 3884
+[2026-01-17T17:00:20.240Z] [INFO] Waiting for CDP on port 9000...
+[2026-01-17T17:00:21.267Z] [INFO] CDP is ready!
+[2026-01-17T17:00:23.278Z] [INFO] Connecting to Antigravity at http://127.0.0.1:9000...
+[2026-01-17T17:00:23.283Z] [INFO] WebSocket endpoint: ws://127.0.0.1:9000/devtools/browser/3b323591-2c1d-4e05-bcdb-bd34b66b93d4
+[2026-01-17T17:00:23.307Z] [INFO] Found 2 pages
+[2026-01-17T17:00:23.309Z] [DEBUG] Page: "Launchpad" - vscode-file://vscode-app/c:/Users/lehie/AppData/Lo...
+[2026-01-17T17:00:23.311Z] [DEBUG] Page: "Zalo - Antigravity - Task" - vscode-file://vscode-app/c:/Users/lehie/AppData/Lo...
+[2026-01-17T17:00:23.311Z] [INFO] Connected to Antigravity successfully!
+[2026-01-17T17:00:42.869Z] [INFO] /explain from 5778225284
+[2026-01-17T17:00:42.870Z] [INFO] Chat message: "<role>You are a patient technical educator who exp..."
+[2026-01-17T17:00:42.871Z] [DEBUG] Added user message to history (total: 16)
+[2026-01-17T17:00:43.682Z] [INFO] Sending message: "<role>You are a patient technical educator who exp..."
+[2026-01-17T17:00:43.682Z] [DEBUG] Original length: 1210, sanitized: 1202
+[2026-01-17T17:00:43.683Z] [DEBUG] sendMessage: Found 2 frames
+[2026-01-17T17:00:43.683Z] [DEBUG] sendMessage: Checking frame: vscode-file://vscode-app/c:/Users/lehie/AppData/Local/Programs/Antigravity/resou...
+[2026-01-17T17:00:43.684Z] [DEBUG] sendMessage: Checking frame: vscode-file://vscode-app/c%3A/Users/lehie/AppData/Local/Programs/Antigravity/res...
+[2026-01-17T17:00:43.684Z] [INFO] sendMessage: Found cascade-panel frame!
+[2026-01-17T17:00:43.694Z] [INFO] Found chat input in cascade-panel
+[2026-01-17T17:00:46.350Z] [DEBUG] Text typed successfully
+[2026-01-17T17:00:46.586Z] [INFO] Message sent!
+[2026-01-17T17:00:46.588Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:00:46.589Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:00:46.593Z] [DEBUG] getLatestResponse: checked=0, skipped=0, found=0, candidates=0
+[2026-01-17T17:00:46.594Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:00:46.996Z] [INFO] Waiting for AI response with streaming (max 60s)...
+[2026-01-17T17:00:47.508Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:00:47.509Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:00:47.511Z] [DEBUG] getLatestResponse: checked=0, skipped=0, found=0, candidates=0
+[2026-01-17T17:00:47.512Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:00:48.023Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:00:48.024Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:00:48.026Z] [DEBUG] getLatestResponse: checked=0, skipped=0, found=0, candidates=0
+[2026-01-17T17:00:48.026Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:00:48.539Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:00:48.539Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:00:48.541Z] [DEBUG] getLatestResponse: checked=0, skipped=0, found=0, candidates=0
+[2026-01-17T17:00:48.541Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:00:49.053Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:00:49.054Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:00:49.055Z] [DEBUG] getLatestResponse: checked=0, skipped=0, found=0, candidates=0
+[2026-01-17T17:00:49.056Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:00:49.569Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:00:49.570Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:00:49.572Z] [DEBUG] getLatestResponse: checked=0, skipped=0, found=0, candidates=0
+[2026-01-17T17:00:49.572Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:00:50.080Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:00:50.080Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:00:50.082Z] [DEBUG] getLatestResponse: checked=0, skipped=0, found=0, candidates=0
+[2026-01-17T17:00:50.083Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:00:50.593Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:00:50.593Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:00:50.595Z] [DEBUG] getLatestResponse: checked=0, skipped=0, found=0, candidates=0
+[2026-01-17T17:00:50.596Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:00:51.101Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:00:51.102Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:00:51.103Z] [DEBUG] getLatestResponse: checked=1, skipped=1, found=0, candidates=0
+[2026-01-17T17:00:51.104Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:00:51.619Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:00:51.620Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:00:51.621Z] [DEBUG] getLatestResponse: checked=1, skipped=1, found=0, candidates=0
+[2026-01-17T17:00:51.622Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:00:52.133Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:00:52.134Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:00:52.135Z] [DEBUG] getLatestResponse: checked=1, skipped=1, found=0, candidates=0
+[2026-01-17T17:00:52.136Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:00:52.646Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:00:52.646Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:00:52.648Z] [DEBUG] getLatestResponse: checked=1, skipped=1, found=0, candidates=0
+[2026-01-17T17:00:52.648Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:00:53.159Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:00:53.160Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:00:53.161Z] [DEBUG] getLatestResponse: checked=1, skipped=1, found=0, candidates=0
+[2026-01-17T17:00:53.162Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:00:53.675Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:00:53.676Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:00:53.678Z] [DEBUG] getLatestResponse: checked=1, skipped=1, found=0, candidates=0
+[2026-01-17T17:00:53.679Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:00:54.187Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:00:54.188Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:00:54.189Z] [DEBUG] getLatestResponse: checked=1, skipped=1, found=0, candidates=0
+[2026-01-17T17:00:54.190Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:00:54.703Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:00:54.704Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:00:54.706Z] [DEBUG] getLatestResponse: checked=1, skipped=1, found=0, candidates=0
+[2026-01-17T17:00:54.706Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:00:55.221Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:00:55.222Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:00:55.224Z] [DEBUG] getLatestResponse: checked=1, skipped=1, found=0, candidates=0
+[2026-01-17T17:00:55.225Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:00:55.737Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:00:55.747Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:00:55.749Z] [DEBUG] getLatestResponse: checked=1, skipped=1, found=0, candidates=0
+[2026-01-17T17:00:55.750Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:00:56.265Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:00:56.266Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:00:56.268Z] [DEBUG] getLatestResponse: checked=1, skipped=1, found=0, candidates=0
+[2026-01-17T17:00:56.268Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:00:56.777Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:00:56.779Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:00:56.787Z] [DEBUG] getLatestResponse: checked=1, skipped=1, found=0, candidates=0
+[2026-01-17T17:00:56.787Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:00:57.293Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:00:57.295Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:00:57.298Z] [DEBUG] getLatestResponse: checked=1, skipped=1, found=0, candidates=0
+[2026-01-17T17:00:57.298Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:00:57.808Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:00:57.809Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:00:57.811Z] [DEBUG] getLatestResponse: checked=1, skipped=1, found=0, candidates=0
+[2026-01-17T17:00:57.812Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:00:58.321Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:00:58.322Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:00:58.323Z] [DEBUG] getLatestResponse: checked=1, skipped=1, found=0, candidates=0
+[2026-01-17T17:00:58.324Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:00:58.836Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:00:58.838Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:00:58.840Z] [DEBUG] getLatestResponse: checked=1, skipped=1, found=0, candidates=0
+[2026-01-17T17:00:58.840Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:00:59.350Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:00:59.351Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:00:59.352Z] [DEBUG] getLatestResponse: checked=1, skipped=1, found=0, candidates=0
+[2026-01-17T17:00:59.353Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:00:59.863Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:00:59.864Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:00:59.866Z] [DEBUG] getLatestResponse: checked=1, skipped=1, found=0, candidates=0
+[2026-01-17T17:00:59.866Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:00.376Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:00.377Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:00.380Z] [DEBUG] getLatestResponse: checked=1, skipped=1, found=0, candidates=0
+[2026-01-17T17:01:00.380Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:00.894Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:00.896Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:00.898Z] [DEBUG] getLatestResponse: checked=1, skipped=1, found=0, candidates=0
+[2026-01-17T17:01:00.898Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:01.407Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:01.408Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:01.409Z] [DEBUG] getLatestResponse: checked=1, skipped=1, found=0, candidates=0
+[2026-01-17T17:01:01.410Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:01.921Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:01.923Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:01.926Z] [DEBUG] getLatestResponse: checked=1, skipped=1, found=0, candidates=0
+[2026-01-17T17:01:01.927Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:02.439Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:02.440Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:02.441Z] [DEBUG] getLatestResponse: checked=1, skipped=1, found=0, candidates=0
+[2026-01-17T17:01:02.442Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:02.952Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:02.953Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:02.954Z] [DEBUG] getLatestResponse: checked=1, skipped=1, found=0, candidates=0
+[2026-01-17T17:01:02.955Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:03.465Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:03.465Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:03.467Z] [DEBUG] getLatestResponse: checked=1, skipped=1, found=0, candidates=0
+[2026-01-17T17:01:03.467Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:03.977Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:03.978Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:03.980Z] [DEBUG] getLatestResponse: checked=1, skipped=1, found=0, candidates=0
+[2026-01-17T17:01:03.980Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:04.490Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:04.491Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:04.492Z] [DEBUG] getLatestResponse: checked=1, skipped=1, found=0, candidates=0
+[2026-01-17T17:01:04.493Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:05.004Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:05.005Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:05.006Z] [DEBUG] getLatestResponse: checked=1, skipped=1, found=0, candidates=0
+[2026-01-17T17:01:05.006Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:05.515Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:05.516Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:05.518Z] [DEBUG] getLatestResponse: checked=1, skipped=1, found=0, candidates=0
+[2026-01-17T17:01:05.518Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:06.027Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:06.029Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:06.031Z] [DEBUG] getLatestResponse: checked=2, skipped=2, found=0, candidates=0
+[2026-01-17T17:01:06.031Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:06.537Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:06.538Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:06.540Z] [DEBUG] getLatestResponse: checked=2, skipped=2, found=0, candidates=0
+[2026-01-17T17:01:06.541Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:07.054Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:07.055Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:07.057Z] [DEBUG] getLatestResponse: checked=2, skipped=2, found=0, candidates=0
+[2026-01-17T17:01:07.057Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:07.567Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:07.568Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:07.569Z] [DEBUG] getLatestResponse: checked=2, skipped=2, found=0, candidates=0
+[2026-01-17T17:01:07.569Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:08.079Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:08.080Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:08.082Z] [DEBUG] getLatestResponse: checked=2, skipped=2, found=0, candidates=0
+[2026-01-17T17:01:08.082Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:08.596Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:08.597Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:08.599Z] [DEBUG] getLatestResponse: checked=2, skipped=2, found=0, candidates=0
+[2026-01-17T17:01:08.599Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:09.109Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:09.109Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:09.112Z] [DEBUG] getLatestResponse: checked=2, skipped=2, found=0, candidates=0
+[2026-01-17T17:01:09.113Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:09.624Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:09.625Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:09.626Z] [DEBUG] getLatestResponse: checked=2, skipped=2, found=0, candidates=0
+[2026-01-17T17:01:09.626Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:10.135Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:10.137Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:10.139Z] [DEBUG] getLatestResponse: checked=2, skipped=2, found=0, candidates=0
+[2026-01-17T17:01:10.139Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:10.645Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:10.646Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:10.648Z] [DEBUG] getLatestResponse: checked=2, skipped=2, found=0, candidates=0
+[2026-01-17T17:01:10.648Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:11.160Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:11.161Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:11.163Z] [DEBUG] getLatestResponse: checked=2, skipped=2, found=0, candidates=0
+[2026-01-17T17:01:11.163Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:11.674Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:11.675Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:11.676Z] [DEBUG] getLatestResponse: checked=2, skipped=2, found=0, candidates=0
+[2026-01-17T17:01:11.677Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:12.192Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:12.193Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:12.194Z] [DEBUG] getLatestResponse: checked=2, skipped=2, found=0, candidates=0
+[2026-01-17T17:01:12.195Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:12.703Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:12.704Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:12.705Z] [DEBUG] getLatestResponse: checked=2, skipped=2, found=0, candidates=0
+[2026-01-17T17:01:12.706Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:13.217Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:13.218Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:13.219Z] [DEBUG] getLatestResponse: checked=2, skipped=2, found=0, candidates=0
+[2026-01-17T17:01:13.220Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:13.730Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:13.730Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:13.732Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:13.733Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:14.245Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:14.247Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:14.248Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:14.248Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:14.758Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:14.762Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:14.765Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:14.765Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:15.271Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:15.272Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:15.273Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:15.274Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:15.786Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:15.787Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:15.789Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:15.789Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:16.298Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:16.300Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:16.301Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:16.301Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:16.811Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:16.815Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:16.817Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:16.817Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:17.329Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:17.331Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:17.335Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:17.335Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:17.840Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:17.840Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:17.842Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:17.842Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:18.355Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:18.356Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:18.357Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:18.358Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:18.869Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:18.869Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:18.871Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:18.872Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:19.376Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:19.377Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:19.378Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:19.379Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:19.894Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:19.895Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:19.896Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:19.897Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:20.406Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:20.407Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:20.408Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:20.409Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:20.922Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:20.923Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:20.925Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:20.925Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:21.436Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:21.437Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:21.438Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:21.439Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:21.949Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:21.951Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:21.953Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:21.953Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:22.460Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:22.461Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:22.463Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:22.463Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:22.964Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:22.965Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:22.966Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:22.967Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:23.479Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:23.480Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:23.482Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:23.482Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:23.989Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:23.990Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:23.991Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:23.992Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:24.500Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:24.501Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:24.502Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:24.503Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:25.010Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:25.012Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:25.015Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:25.016Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:25.524Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:25.526Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:25.529Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:25.530Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:26.036Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:26.037Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:26.039Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:26.040Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:26.548Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:26.549Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:26.551Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:26.551Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:27.057Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:27.057Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:27.058Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:27.059Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:27.572Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:27.573Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:27.574Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:27.574Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:28.087Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:28.088Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:28.090Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:28.090Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:28.595Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:28.596Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:28.598Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:28.598Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:29.111Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:29.112Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:29.114Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:29.115Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:29.626Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:29.628Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:29.631Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:29.631Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:30.143Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:30.144Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:30.146Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:30.146Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:30.655Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:30.655Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:30.657Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:30.657Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:31.170Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:31.179Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:31.181Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:31.181Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:31.684Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:31.685Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:31.687Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:31.688Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:32.201Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:32.202Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:32.204Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:32.204Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:32.711Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:32.712Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:32.714Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:32.714Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:33.227Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:33.228Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:33.229Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:33.230Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:33.741Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:33.742Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:33.744Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:33.745Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:34.255Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:34.256Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:34.257Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:34.258Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:34.769Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:34.770Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:34.772Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:34.772Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:35.283Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:35.284Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:35.286Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:35.287Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:35.797Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:35.797Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:35.799Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:35.799Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:36.308Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:36.308Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:36.310Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:36.311Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:36.824Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:36.825Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:36.827Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:36.828Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:37.338Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:37.339Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:37.360Z] [DEBUG] getLatestResponse: checked=3, skipped=3, found=0, candidates=0
+[2026-01-17T17:01:37.361Z] [DEBUG] getLatestResponse: No valid response found
+[2026-01-17T17:01:37.867Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:37.869Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:37.871Z] [DEBUG] getLatestResponse: checked=4, skipped=3, found=1, candidates=1
+[2026-01-17T17:01:37.871Z] [DEBUG] getLatestResponse: Top candidate - len=223, hasVi=true, hasXml=false
+[2026-01-17T17:01:37.873Z] [DEBUG] getLatestResponse: Found valid response (223 chars)
+[2026-01-17T17:01:38.772Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:38.775Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:38.779Z] [DEBUG] getLatestResponse: checked=4, skipped=3, found=1, candidates=1
+[2026-01-17T17:01:38.780Z] [DEBUG] getLatestResponse: Top candidate - len=571, hasVi=true, hasXml=false
+[2026-01-17T17:01:38.780Z] [DEBUG] getLatestResponse: Found valid response (571 chars)
+[2026-01-17T17:01:39.287Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:39.289Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:39.291Z] [DEBUG] getLatestResponse: checked=4, skipped=3, found=1, candidates=1
+[2026-01-17T17:01:39.291Z] [DEBUG] getLatestResponse: Top candidate - len=687, hasVi=true, hasXml=true
+[2026-01-17T17:01:39.292Z] [DEBUG] getLatestResponse: Found valid response (687 chars)
+[2026-01-17T17:01:39.799Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:39.800Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:39.802Z] [DEBUG] getLatestResponse: checked=4, skipped=3, found=1, candidates=1
+[2026-01-17T17:01:39.803Z] [DEBUG] getLatestResponse: Top candidate - len=881, hasVi=true, hasXml=true
+[2026-01-17T17:01:39.803Z] [DEBUG] getLatestResponse: Found valid response (881 chars)
+[2026-01-17T17:01:40.718Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:40.728Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:40.729Z] [DEBUG] getLatestResponse: checked=4, skipped=3, found=1, candidates=1
+[2026-01-17T17:01:40.730Z] [DEBUG] getLatestResponse: Top candidate - len=1163, hasVi=true, hasXml=true
+[2026-01-17T17:01:40.730Z] [DEBUG] getLatestResponse: Found valid response (1163 chars)
+[2026-01-17T17:01:41.232Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:41.233Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:41.234Z] [DEBUG] getLatestResponse: checked=4, skipped=3, found=1, candidates=1
+[2026-01-17T17:01:41.235Z] [DEBUG] getLatestResponse: Top candidate - len=1305, hasVi=true, hasXml=true
+[2026-01-17T17:01:41.235Z] [DEBUG] getLatestResponse: Found valid response (1305 chars)
+[2026-01-17T17:01:41.748Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:41.749Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:41.751Z] [DEBUG] getLatestResponse: checked=4, skipped=3, found=1, candidates=1
+[2026-01-17T17:01:41.751Z] [DEBUG] getLatestResponse: Top candidate - len=1423, hasVi=true, hasXml=true
+[2026-01-17T17:01:41.752Z] [DEBUG] getLatestResponse: Found valid response (1423 chars)
+[2026-01-17T17:01:42.666Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:42.667Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:42.670Z] [DEBUG] getLatestResponse: checked=4, skipped=3, found=1, candidates=1
+[2026-01-17T17:01:42.670Z] [DEBUG] getLatestResponse: Top candidate - len=1725, hasVi=true, hasXml=true
+[2026-01-17T17:01:42.670Z] [DEBUG] getLatestResponse: Found valid response (1725 chars)
+[2026-01-17T17:01:43.176Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:43.178Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:43.180Z] [DEBUG] getLatestResponse: checked=4, skipped=3, found=1, candidates=1
+[2026-01-17T17:01:43.181Z] [DEBUG] getLatestResponse: Top candidate - len=2326, hasVi=true, hasXml=true
+[2026-01-17T17:01:43.181Z] [DEBUG] getLatestResponse: Found valid response (2326 chars)
+[2026-01-17T17:01:43.691Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:43.693Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:43.695Z] [DEBUG] getLatestResponse: checked=4, skipped=3, found=1, candidates=1
+[2026-01-17T17:01:43.695Z] [DEBUG] getLatestResponse: Top candidate - len=2462, hasVi=true, hasXml=true
+[2026-01-17T17:01:43.696Z] [DEBUG] getLatestResponse: Found valid response (2462 chars)
+[2026-01-17T17:01:44.623Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:44.625Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:44.627Z] [DEBUG] getLatestResponse: checked=4, skipped=3, found=1, candidates=1
+[2026-01-17T17:01:44.628Z] [DEBUG] getLatestResponse: Top candidate - len=2690, hasVi=true, hasXml=true
+[2026-01-17T17:01:44.628Z] [DEBUG] getLatestResponse: Found valid response (2690 chars)
+[2026-01-17T17:01:45.142Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:45.144Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:45.147Z] [DEBUG] getLatestResponse: checked=4, skipped=3, found=1, candidates=1
+[2026-01-17T17:01:45.148Z] [DEBUG] getLatestResponse: Top candidate - len=2805, hasVi=true, hasXml=true
+[2026-01-17T17:01:45.148Z] [DEBUG] getLatestResponse: Found valid response (2805 chars)
+[2026-01-17T17:01:45.656Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:45.657Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:45.659Z] [DEBUG] getLatestResponse: checked=4, skipped=3, found=1, candidates=1
+[2026-01-17T17:01:45.661Z] [DEBUG] getLatestResponse: Top candidate - len=2930, hasVi=true, hasXml=true
+[2026-01-17T17:01:45.661Z] [DEBUG] getLatestResponse: Found valid response (2930 chars)
+[2026-01-17T17:01:46.587Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:46.588Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:46.625Z] [DEBUG] getLatestResponse: checked=4, skipped=3, found=1, candidates=1
+[2026-01-17T17:01:46.626Z] [DEBUG] getLatestResponse: Top candidate - len=3211, hasVi=true, hasXml=true
+[2026-01-17T17:01:46.626Z] [DEBUG] getLatestResponse: Found valid response (3211 chars)
+[2026-01-17T17:01:47.133Z] [DEBUG] getLatestResponse: Found 2 frames
+[2026-01-17T17:01:47.134Z] [DEBUG] getLatestResponse: Using cascade-panel frame
+[2026-01-17T17:01:47.137Z] [DEBUG] getLatestResponse: checked=4, skipped=3, found=1, candidates=1
+[2026-01-17T17:01:47.137Z] [DEBUG] getLatestResponse: Top candidate - len=3299, hasVi=true, hasXml=true
+[2026-01-17T17:01:47.137Z] [DEBUG] getLatestResponse: Found valid response (3299 chars)
+[2026-01-17T17:01:47.138Z] [WARN] Timeout - returning current content
+[2026-01-17T17:01:47.549Z] [DEBUG] Added assistant message to history (total: 17)
+[2026-01-17T17:03:27.997Z] [INFO] Bot shutting down: Ctrl+C pressed
+[2026-01-17T17:03:28.914Z] [WARN] CDP disconnected!
+[2026-01-17T17:03:28.914Z] [INFO] Reconnect attempt 1/3...
+[2026-01-17T17:03:28.915Z] [INFO] Disconnected from Antigravity

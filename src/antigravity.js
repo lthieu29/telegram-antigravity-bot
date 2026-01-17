@@ -319,51 +319,74 @@ class AntigravityBridge {
 
         try {
             const frames = this.page.frames();
+            logger.debug(`sendMessage: Found ${frames.length} frames`);
 
+            // CRITICAL: Chỉ tìm input trong cascade-panel.html (chat panel)
+            // Frame 0 là workbench.html (có input Task panel - SAI)
+            // Frame 1 là cascade-panel.html (có input Chat - ĐÚNG)
+            let chatFrame = null;
+            
             for (const frame of frames) {
                 const frameUrl = frame.url();
-                if (!frameUrl || frameUrl === 'about:blank') continue;
-                if (!frameUrl.includes('extension')) continue;
-
-                try {
-                    const input = await frame.$('textarea, [contenteditable="true"], [role="textbox"]');
-                    if (!input) continue;
-
-                    logger.info('Found input in iframe');
-
-                    // Focus the input
-                    await input.focus();
-                    await input.click();
-                    
-                    // Clear existing content
-                    await this.page.keyboard.down('Control');
-                    await this.page.keyboard.press('a');
-                    await this.page.keyboard.up('Control');
-                    await this.page.keyboard.press('Backspace');
-                    
-                    // Use insertText - this triggers React properly
-                    await this.page.keyboard.insertText(sanitizedText);
-                    
-                    logger.debug('Text inserted via insertText');
-                    
-                    // Small delay
-                    await new Promise(r => setTimeout(r, 200));
-                    
-                    // Press Enter to send
-                    await this.page.keyboard.press('Enter');
-
-                    logger.info('Message sent!');
-
-                    this.lastResponseText = await this.getLatestResponse();
-                    return true;
-
-                } catch (frameErr) {
-                    logger.debug(`Frame error: ${frameErr.message}`);
+                logger.debug(`sendMessage: Checking frame: ${frameUrl?.substring(0, 80) || 'empty'}...`);
+                
+                if (!frameUrl) continue;
+                
+                // Chỉ chấp nhận cascade-panel.html
+                if (frameUrl.includes('cascade-panel')) {
+                    chatFrame = frame;
+                    logger.info(`sendMessage: Found cascade-panel frame!`);
+                    break;
                 }
             }
+            
+            if (!chatFrame) {
+                logger.warn('sendMessage: cascade-panel frame not found!');
+                return false;
+            }
 
-            logger.warn('No input found in any iframe');
-            return false;
+            try {
+                const input = await chatFrame.$('textarea, [contenteditable="true"], [role="textbox"]');
+                if (!input) {
+                    logger.warn(`sendMessage: No input in cascade-panel frame`);
+                    return false;
+                }
+
+                logger.info('Found chat input in cascade-panel');
+
+                // Focus the input
+                await input.focus();
+                await input.click();
+                
+                // For short messages, use type() directly (fast enough)
+                // For long messages, chunk it
+                if (sanitizedText.length <= 100) {
+                    await input.type(sanitizedText, { delay: 0 });
+                } else {
+                    // Type in chunks to avoid timeout
+                    const chunks = sanitizedText.match(/.{1,50}/g) || [];
+                    for (const chunk of chunks) {
+                        await input.type(chunk, { delay: 0 });
+                    }
+                }
+                
+                logger.debug('Text typed successfully');
+                
+                // Small delay
+                await new Promise(r => setTimeout(r, 200));
+                
+                // Press Enter to send
+                await chatFrame.page().keyboard.press('Enter');
+
+                logger.info('Message sent!');
+
+                this.lastResponseText = await this.getLatestResponse();
+                return true;
+
+            } catch (frameErr) {
+                logger.error(`sendMessage frame error: ${frameErr.message}`);
+                return false;
+            }
 
         } catch (err) {
             logger.error('Send message error:', err.message);
@@ -373,6 +396,7 @@ class AntigravityBridge {
 
     /**
      * Lấy response mới nhất từ AI (với noise filtering)
+     * V4: Filter dựa trên DOM structure - Thinking có opacity-70, Response không có
      */
     async getLatestResponse() {
         if (!this.page) {
@@ -384,73 +408,129 @@ class AntigravityBridge {
             const frames = this.page.frames();
             logger.debug(`getLatestResponse: Found ${frames.length} frames`);
 
+            // Chỉ tìm trong cascade-panel.html
+            let chatFrame = null;
             for (const frame of frames) {
                 const frameUrl = frame.url();
-                if (!frameUrl || !frameUrl.includes('extension')) continue;
+                if (frameUrl && frameUrl.includes('cascade-panel')) {
+                    chatFrame = frame;
+                    break;
+                }
+            }
+            
+            if (!chatFrame) {
+                logger.debug('getLatestResponse: cascade-panel frame not found');
+                return null;
+            }
 
-                logger.debug(`getLatestResponse: Checking frame ${frameUrl.substring(0, 80)}...`);
+            const frameUrl = chatFrame.url();
+            logger.debug(`getLatestResponse: Using cascade-panel frame`);
 
-                try {
-                    const result = await frame.evaluate(() => {
-                        const selectors = [
-                            '[class*="message"]',
-                            '[class*="response"]',
-                            '[class*="assistant"]',
-                            '[class*="content"]',
-                            '[class*="turn-"]',
-                            '[class*="conversation"]',
-                            '.prose',
-                            'article'
-                        ];
-
-                        const seenTexts = new Set();
+            try {
+                const result = await chatFrame.evaluate(() => {
                         const candidates = [];
                         let debugInfo = { checked: 0, skipped: 0, found: 0 };
-
-                        for (const selector of selectors) {
-                            try {
-                                document.querySelectorAll(selector).forEach(el => {
-                                    debugInfo.checked++;
-                                    const className = el.className?.toLowerCase?.() || '';
-
-                                    // Skip UI elements
-                                    if (className.includes('input')) { debugInfo.skipped++; return; }
-                                    if (className.includes('menu')) { debugInfo.skipped++; return; }
-                                    if (className.includes('dropdown')) { debugInfo.skipped++; return; }
-                                    if (className.includes('sidebar')) { debugInfo.skipped++; return; }
-                                    if (className.includes('toolbar')) { debugInfo.skipped++; return; }
-                                    if (className.includes('header')) { debugInfo.skipped++; return; }
-                                    if (className.includes('footer')) { debugInfo.skipped++; return; }
-                                    if (className.includes('modal')) { debugInfo.skipped++; return; }
-                                    if (className.includes('tooltip')) { debugInfo.skipped++; return; }
-                                    if (className.includes('picker')) { debugInfo.skipped++; return; }
-                                    if (className.includes('select')) { debugInfo.skipped++; return; }
-                                    if (className.includes('empty-pane')) { debugInfo.skipped++; return; }
-
-                                    const text = el.innerText?.trim() || '';
-                                    if (text.length < 30) { debugInfo.skipped++; return; }
-
-                                    // Dedupe
-                                    const key = text.substring(0, 100) + text.length;
-                                    if (seenTexts.has(key)) { debugInfo.skipped++; return; }
-                                    seenTexts.add(key);
-
-                                    debugInfo.found++;
-                                    candidates.push({
-                                        text: text,
-                                        len: text.length,
-                                        isAssistant: className.includes('assistant') || 
-                                                     className.includes('response') ||
-                                                     className.includes('ai')
-                                    });
-                                });
-                            } catch (e) {}
+                        
+                        // Helper: Convert HTML to text with bullet points preserved
+                        function htmlToText(el) {
+                            let text = '';
+                            
+                            function processNode(node) {
+                                if (node.nodeType === Node.TEXT_NODE) {
+                                    text += node.textContent;
+                                } else if (node.nodeType === Node.ELEMENT_NODE) {
+                                    const tag = node.tagName.toLowerCase();
+                                    
+                                    // Add bullet for list items
+                                    if (tag === 'li') {
+                                        const parent = node.parentElement?.tagName?.toLowerCase();
+                                        if (parent === 'ol') {
+                                            // Numbered list - find index
+                                            const items = Array.from(node.parentElement.children);
+                                            const idx = items.indexOf(node) + 1;
+                                            text += `\n${idx}. `;
+                                        } else {
+                                            text += '\n• ';
+                                        }
+                                    }
+                                    
+                                    // Add newline for block elements
+                                    if (['p', 'div', 'br', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'].includes(tag)) {
+                                        if (text && !text.endsWith('\n')) text += '\n';
+                                    }
+                                    
+                                    // Process children
+                                    for (const child of node.childNodes) {
+                                        processNode(child);
+                                    }
+                                    
+                                    // Add newline after block elements
+                                    if (['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'].includes(tag)) {
+                                        if (!text.endsWith('\n')) text += '\n';
+                                    }
+                                }
+                            }
+                            
+                            processNode(el);
+                            return text.trim().replace(/\n{3,}/g, '\n\n');
                         }
 
-                        // Sort: prefer assistant messages, then longest
+                        // Tìm tất cả elements có class "prose" (chứa content)
+                        document.querySelectorAll('[class*="prose"]').forEach(el => {
+                            debugInfo.checked++;
+                            const className = el.className?.toString?.() || '';
+                            
+                            // CRITICAL: Skip thinking content - có opacity-70 trong class
+                            if (className.includes('opacity-70')) {
+                                debugInfo.skipped++;
+                                return;
+                            }
+                            
+                            // Skip UI elements
+                            if (className.includes('input') || className.includes('menu')) {
+                                debugInfo.skipped++;
+                                return;
+                            }
+                            
+                            // Check parent - thinking sections có parent với max-h-[200px]
+                            const parentClass = el.parentElement?.className?.toString?.() || '';
+                            if (parentClass.includes('max-h-[200px]') || parentClass.includes('overflow-y-auto')) {
+                                debugInfo.skipped++;
+                                return;
+                            }
+                            
+                            // Use custom htmlToText to preserve bullet points
+                            const text = htmlToText(el);
+                            if (text.length < 50) {
+                                debugInfo.skipped++;
+                                return;
+                            }
+                            
+                            // Skip if text starts with thinking patterns
+                            if (/^(I'm currently|I've|My plan|Initiating|Verifying|Considering|Examining|Analyzing|Acknowledging|Assessing)/i.test(text)) {
+                                debugInfo.skipped++;
+                                return;
+                            }
+                            
+                            debugInfo.found++;
+                            candidates.push({
+                                text: text,
+                                len: text.length,
+                                className: className.substring(0, 100),
+                                parentClass: parentClass.substring(0, 100),
+                                // Prefer elements with Vietnamese content or XML tags
+                                hasVietnamese: /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(text),
+                                hasXmlTags: /<\/?[a-z_]+>/i.test(text)
+                            });
+                        });
+
+                        // Sort: prefer Vietnamese content, XML tags, then longest
                         candidates.sort((a, b) => {
-                            if (a.isAssistant !== b.isAssistant) {
-                                return a.isAssistant ? -1 : 1;
+                            if (a.hasVietnamese !== b.hasVietnamese) {
+                                return a.hasVietnamese ? -1 : 1;
+                            }
+                            if (a.hasXmlTags !== b.hasXmlTags) {
+                                return a.hasXmlTags ? -1 : 1;
                             }
                             return b.len - a.len;
                         });
@@ -458,13 +538,21 @@ class AntigravityBridge {
                         return {
                             text: candidates.length > 0 ? candidates[0].text : null,
                             debug: debugInfo,
-                            candidateCount: candidates.length
+                            candidateCount: candidates.length,
+                            topCandidate: candidates[0] ? {
+                                len: candidates[0].len,
+                                hasVi: candidates[0].hasVietnamese,
+                                hasXml: candidates[0].hasXmlTags
+                            } : null
                         };
                     });
 
                     logger.debug(`getLatestResponse: checked=${result.debug.checked}, skipped=${result.debug.skipped}, found=${result.debug.found}, candidates=${result.candidateCount}`);
+                    if (result.topCandidate) {
+                        logger.debug(`getLatestResponse: Top candidate - len=${result.topCandidate.len}, hasVi=${result.topCandidate.hasVi}, hasXml=${result.topCandidate.hasXml}`);
+                    }
 
-                    if (result.text && result.text.length > 30) {
+                    if (result.text && result.text.length > 50) {
                         // Apply noise filter
                         if (!this.isNoise(result.text)) {
                             logger.debug(`getLatestResponse: Found valid response (${result.text.length} chars)`);
@@ -476,7 +564,6 @@ class AntigravityBridge {
                 } catch (e) {
                     logger.debug(`getLatestResponse: Frame eval error: ${e.message}`);
                 }
-            }
         } catch (err) {
             logger.error('Get response error:', err.message);
         }
@@ -487,14 +574,20 @@ class AntigravityBridge {
 
     /**
      * Chờ response mới từ AI
+     * V2: Smart detection - check tốc độ thay đổi content thay vì chỉ stable count
      */
     async waitForResponse(timeout = config.responseTimeout) {
         logger.info(`Waiting for AI response (max ${timeout / 1000}s)...`);
 
         const startTime = Date.now();
         let lastContent = this.lastResponseText;
+        let lastLength = 0;
         let stableCount = 0;
-        const STABLE_THRESHOLD = 4;
+        let slowCount = 0;  // Đếm số lần content tăng chậm
+        
+        const STABLE_THRESHOLD = 5;  // Tăng từ 4 lên 5
+        const SLOW_THRESHOLD = 3;    // 3 lần tăng chậm liên tiếp = xong
+        const SLOW_GROWTH = 50;      // < 50 chars/poll = tăng chậm
 
         while (Date.now() - startTime < timeout) {
             await new Promise(r => setTimeout(r, config.pollInterval));
@@ -509,11 +602,30 @@ class AntigravityBridge {
                 continue;
             }
 
+            const currentLength = currentContent.length;
+            const growth = currentLength - lastLength;
+
             if (currentContent !== lastContent && currentContent !== this.lastResponseText) {
                 lastContent = currentContent;
                 stableCount = 0;
-                logger.debug(`Content changing... (${currentContent.length} chars)`);
-            } else if (currentContent.length > 30 && currentContent !== this.lastResponseText) {
+                
+                // Check tốc độ tăng
+                if (growth > 0 && growth < SLOW_GROWTH && currentLength > 500) {
+                    slowCount++;
+                    logger.debug(`Content growing slowly: +${growth} chars (slow ${slowCount}/${SLOW_THRESHOLD})`);
+                    
+                    if (slowCount >= SLOW_THRESHOLD) {
+                        logger.info('Response complete (slow growth detected)!');
+                        this.lastResponseText = currentContent;
+                        return this.cleanResponse(currentContent);
+                    }
+                } else {
+                    slowCount = 0;
+                    logger.debug(`Content changing... (${currentLength} chars, +${growth})`);
+                }
+                
+                lastLength = currentLength;
+            } else if (currentLength > 30 && currentContent !== this.lastResponseText) {
                 stableCount++;
                 logger.debug(`Content stable ${stableCount}/${STABLE_THRESHOLD}`);
 
@@ -525,13 +637,19 @@ class AntigravityBridge {
             }
         }
 
+        // Timeout - nhưng vẫn trả về content nếu có
         logger.warn('Timeout - returning current content');
-        const result = lastContent || 'Không nhận được phản hồi từ AI.';
-        return this.cleanResponse(result);
+        if (lastContent && lastContent.length > 100) {
+            logger.info(`Returning partial response (${lastContent.length} chars)`);
+            this.lastResponseText = lastContent;
+            return this.cleanResponse(lastContent);
+        }
+        return this.cleanResponse(lastContent || 'Không nhận được phản hồi từ AI.');
     }
 
     /**
      * Chờ response với streaming callback
+     * V2: Smart detection - check tốc độ thay đổi content
      * @param {Function} onChunk - Callback(content, isComplete)
      * @param {number} timeout - Timeout in ms
      */
@@ -540,9 +658,14 @@ class AntigravityBridge {
 
         const startTime = Date.now();
         let lastContent = this.lastResponseText;
+        let lastLength = 0;
         let stableCount = 0;
-        const STABLE_THRESHOLD = 4;
+        let slowCount = 0;
         let lastEmitLength = 0;
+        
+        const STABLE_THRESHOLD = 5;
+        const SLOW_THRESHOLD = 3;
+        const SLOW_GROWTH = 50;
 
         while (Date.now() - startTime < timeout) {
             await new Promise(r => setTimeout(r, config.pollInterval));
@@ -554,21 +677,42 @@ class AntigravityBridge {
             // Skip if noise
             if (this.isNoise(currentContent)) continue;
 
+            const currentLength = currentContent.length;
+            const growth = currentLength - lastLength;
+
             // Emit chunk if content changed
             if (currentContent !== lastContent && currentContent !== this.lastResponseText) {
                 lastContent = currentContent;
                 stableCount = 0;
 
                 // Only emit if content grew significantly
-                if (currentContent.length > lastEmitLength + 20) {
+                if (currentLength > lastEmitLength + 20) {
                     try {
                         await onChunk(this.cleanResponse(currentContent), false);
-                        lastEmitLength = currentContent.length;
+                        lastEmitLength = currentLength;
                     } catch (e) {
                         logger.error('Streaming callback error:', e.message);
                     }
                 }
-            } else if (currentContent.length > 30 && currentContent !== this.lastResponseText) {
+                
+                // Check tốc độ tăng
+                if (growth > 0 && growth < SLOW_GROWTH && currentLength > 500) {
+                    slowCount++;
+                    if (slowCount >= SLOW_THRESHOLD) {
+                        logger.info('Response complete (slow growth detected)!');
+                        this.lastResponseText = currentContent;
+                        const finalContent = this.cleanResponse(currentContent);
+                        try {
+                            await onChunk(finalContent, true);
+                        } catch (e) {}
+                        return finalContent;
+                    }
+                } else {
+                    slowCount = 0;
+                }
+                
+                lastLength = currentLength;
+            } else if (currentLength > 30 && currentContent !== this.lastResponseText) {
                 stableCount++;
 
                 if (stableCount >= STABLE_THRESHOLD) {
