@@ -1,12 +1,149 @@
 /**
  * Markdown Module - Convert AI markdown to Telegram format
  * Telegram supports: bold, italic, code, pre, links
+ * Tables are converted to formatted text (Telegram doesn't support tables)
  */
 
 class MarkdownFormatter {
     constructor() {
         // Telegram max message length
         this.MAX_LENGTH = 4000;
+    }
+
+    /**
+     * Convert Markdown table to formatted text
+     * @param {string} tableText - Markdown table string
+     * @returns {string} - Formatted text representation
+     */
+    convertTable(tableText) {
+        const lines = tableText.trim().split('\n').filter(line => line.trim());
+        if (lines.length < 2) return tableText;
+
+        // Parse table rows
+        const rows = lines
+            .filter(line => !line.match(/^\|[\s\-:]+\|$/)) // Skip separator line (|---|---|)
+            .map(line => {
+                return line
+                    .split('|')
+                    .map(cell => cell.trim())
+                    .filter(cell => cell !== '');
+            })
+            .filter(row => row.length > 0);
+
+        if (rows.length === 0) return tableText;
+
+        const headers = rows[0];
+        const dataRows = rows.slice(1);
+
+        // Format as key-value pairs for each row
+        let result = '';
+        
+        if (dataRows.length === 0) {
+            // Only headers, format as list
+            return headers.map(h => `• ${h}`).join('\n');
+        }
+
+        // Check if it's a comparison table (2-3 columns with header as category)
+        if (headers.length >= 2 && headers.length <= 4) {
+            // Format: Header row as column titles, then each data row
+            const colWidth = headers.map((h, i) => {
+                const maxDataWidth = Math.max(...dataRows.map(r => (r[i] || '').length));
+                return Math.max(h.length, maxDataWidth);
+            });
+
+            // Build formatted table using monospace-friendly format
+            result = `┌${'─'.repeat(colWidth.reduce((a, b) => a + b + 3, 1))}┐\n`;
+            
+            // Headers
+            result += '│ ' + headers.map((h, i) => h.padEnd(colWidth[i])).join(' │ ') + ' │\n';
+            result += `├${'─'.repeat(colWidth.reduce((a, b) => a + b + 3, 1))}┤\n`;
+            
+            // Data rows
+            for (const row of dataRows) {
+                const cells = headers.map((_, i) => (row[i] || '').padEnd(colWidth[i]));
+                result += '│ ' + cells.join(' │ ') + ' │\n';
+            }
+            
+            result += `└${'─'.repeat(colWidth.reduce((a, b) => a + b + 3, 1))}┘`;
+        } else {
+            // Fallback: Format each row as a block
+            for (let i = 0; i < dataRows.length; i++) {
+                const row = dataRows[i];
+                result += `━━━ ${i + 1} ━━━\n`;
+                for (let j = 0; j < headers.length; j++) {
+                    result += `<b>${headers[j]}:</b> ${row[j] || '-'}\n`;
+                }
+                result += '\n';
+            }
+        }
+
+        return result.trim();
+    }
+
+    /**
+     * Convert Markdown table to card-style format (better for mobile)
+     * Each row becomes a "card" with key-value pairs
+     */
+    convertTableToCards(tableText) {
+        const lines = tableText.trim().split('\n').filter(line => line.trim());
+        if (lines.length < 2) return tableText;
+
+        // Parse table rows - skip separator lines (|---|---|)
+        const rows = lines
+            .filter(line => !line.match(/^\|[\s\-:|]+\|$/)) // Skip separator line
+            .filter(line => !line.match(/^[\s\-:|]+$/)) // Skip pure separator
+            .map(line => {
+                return line
+                    .split('|')
+                    .map(cell => cell.trim())
+                    .filter(cell => cell !== '' && !cell.match(/^[\-:]+$/));
+            })
+            .filter(row => row.length > 0);
+
+        if (rows.length < 2) return tableText;
+
+        const headers = rows[0];
+        const dataRows = rows.slice(1);
+
+        // Special case: Comparison table (first column is criteria)
+        // Format: Criteria as header, then values for each option
+        if (headers.length >= 2 && dataRows.length > 2) {
+            let result = '';
+            const options = headers.slice(1);
+            
+            // Title
+            result += `📊 <b>So sánh: ${options.join(' vs ')}</b>\n\n`;
+            
+            for (const row of dataRows) {
+                const criteriaName = row[0] || '';
+                if (!criteriaName || criteriaName.match(/^[\-:]+$/)) continue;
+                
+                result += `<b>▸ ${criteriaName}</b>\n`;
+                
+                for (let i = 1; i < headers.length; i++) {
+                    const optionName = headers[i];
+                    const value = row[i] || '-';
+                    if (value.match(/^[\-:]+$/)) continue;
+                    result += `  • <i>${optionName}:</i> ${value}\n`;
+                }
+                result += '\n';
+            }
+            
+            return result.trim();
+        }
+
+        // Default: Each row as a card
+        let result = '';
+        for (let i = 0; i < dataRows.length; i++) {
+            const row = dataRows[i];
+            result += `📌 <b>#${i + 1}</b>\n`;
+            for (let j = 0; j < headers.length; j++) {
+                result += `• <b>${headers[j]}:</b> ${row[j] || '-'}\n`;
+            }
+            result += '\n';
+        }
+
+        return result.trim();
     }
 
     /**
@@ -91,11 +228,32 @@ class MarkdownFormatter {
 
         let result = text;
 
-        // Escape HTML entities
+        // Detect and convert Markdown tables FIRST (before escaping HTML)
+        // Table pattern: lines starting with | and containing |
+        const tableRegex = /(\|[^\n]+\|\n?)+/g;
+        const convertedTables = [];
+        
+        result = result.replace(tableRegex, (match) => {
+            // Check if it's actually a table (has separator line with dashes)
+            if (match.includes('|---') || match.includes('| ---') || match.includes('|:--')) {
+                const converted = this.convertTableToCards(match);
+                const placeholder = `__TABLE_${convertedTables.length}__`;
+                convertedTables.push(converted);
+                return placeholder + '\n\n';
+            }
+            return match;
+        });
+
+        // Escape HTML entities (but not in converted tables)
         result = result
             .replace(/&/g, '&amp;')
             .replace(/</g, '&lt;')
             .replace(/>/g, '&gt;');
+
+        // Restore converted tables (they already have HTML tags)
+        convertedTables.forEach((table, index) => {
+            result = result.replace(`__TABLE_${index}__`, table);
+        });
 
         // Code blocks: ```lang\ncode``` -> <pre><code class="language-lang">code</code></pre>
         result = result.replace(/```(\w*)\n?([\s\S]*?)```/g, (match, lang, code) => {
