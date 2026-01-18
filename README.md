@@ -1,4 +1,4 @@
-# Telegram-Antigravity Bridge v2.1
+# Telegram-Antigravity Bridge v2.2
 
 > Chat với AI Agent của Antigravity IDE trực tiếp từ Telegram
 
@@ -7,6 +7,7 @@
 - 🚀 **Streaming Response** - Cập nhật message real-time
 - 📁 **Folder Picker** - Chọn project bằng inline buttons
 - 📝 **Quick Commands** - `/fix`, `/explain`, `/test`, `/refactor`...
+- 📚 **Documentation Generator** - Tự động tạo README, API docs, changelog, diagrams
 - 📜 **Chat History** - Lưu và xem lại lịch sử chat
 - 📎 **File Sharing** - Gửi file/ảnh để thêm vào context
 - ❌ **Cancel Button** - Hủy request đang xử lý
@@ -76,6 +77,17 @@ HEALTH_PORT=8080
 | `/review [code]`   | Code review        |
 | `/security [code]` | Kiểm tra bảo mật   |
 
+### 📚 Documentation Generator
+
+| Command            | Description                    |
+| ------------------ | ------------------------------ |
+| `/readme`          | Tạo README.md cho project      |
+| `/api_docs`        | Tạo API documentation          |
+| `/changelog`       | Tạo CHANGELOG.md               |
+| `/diagram`         | Tạo architecture diagrams      |
+| `/project_summary` | Tóm tắt tổng quan project      |
+| `/dochelp`         | Xem help documentation commands|
+
 ## 🛠️ Production (PM2)
 
 ```bash
@@ -106,18 +118,19 @@ curl http://localhost:8080/ready    # CDP status
 ```
 telegram-antigravity-bot/
 ├── src/
-│   ├── index.js        # Entry point
-│   ├── telegram.js     # Telegram bot handler
-│   ├── antigravity.js  # CDP connection
-│   ├── launcher.js     # Open Antigravity
-│   ├── commands.js     # Quick commands
-│   ├── history.js      # Chat history
-│   ├── markdown.js     # Format responses
-│   ├── metrics.js      # Statistics
-│   ├── health.js       # HTTP health server
-│   ├── logger.js       # Logging
-│   └── config.js       # Configuration
-├── ecosystem.config.js # PM2 config
+│   ├── index.js          # Entry point
+│   ├── telegram.js       # Telegram bot handler
+│   ├── antigravity.js    # CDP connection
+│   ├── launcher.js       # Open Antigravity
+│   ├── commands.js       # Quick commands
+│   ├── docs-generator.js # Documentation generator
+│   ├── history.js        # Chat history
+│   ├── markdown.js       # Format responses
+│   ├── metrics.js        # Statistics
+│   ├── health.js         # HTTP health server
+│   ├── logger.js         # Logging
+│   └── config.js         # Configuration
+├── ecosystem.config.js   # PM2 config
 ├── package.json
 └── .env
 ```

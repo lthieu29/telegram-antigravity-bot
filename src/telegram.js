@@ -12,6 +12,7 @@ const logger = require('./logger');
 const markdown = require('./markdown');
 const history = require('./history');
 const commands = require('./commands');
+const docsGenerator = require('./docs-generator');
 const metrics = require('./metrics');
 const fs = require('fs');
 const path = require('path');
@@ -87,14 +88,21 @@ class TelegramHandler {
             { command: 'context', description: 'Xem context hiện tại' },
             { command: 'metrics', description: 'Xem thống kê' },
             { command: 'logs', description: 'Xem debug logs' },
+            // Quick commands
             { command: 'fix', description: 'Sửa lỗi code' },
             { command: 'explain', description: 'Giải thích code' },
             { command: 'test', description: 'Viết unit tests' },
             { command: 'refactor', description: 'Refactor code' },
             { command: 'optimize', description: 'Tối ưu hiệu suất' },
-            { command: 'docs', description: 'Thêm documentation' },
+            { command: 'docs', description: 'Thêm documentation vào code' },
             { command: 'review', description: 'Code review' },
-            { command: 'security', description: 'Kiểm tra bảo mật' }
+            { command: 'security', description: 'Kiểm tra bảo mật' },
+            // Documentation generator
+            { command: 'readme', description: '📚 Tạo README.md' },
+            { command: 'api_docs', description: '📚 Tạo API documentation' },
+            { command: 'changelog', description: '📚 Tạo CHANGELOG.md' },
+            { command: 'diagram', description: '📚 Tạo architecture diagrams' },
+            { command: 'project_summary', description: '📚 Tóm tắt project' }
         ]).then(() => {
             logger.info('Bot commands registered with Telegram');
         }).catch(err => {
@@ -118,7 +126,7 @@ class TelegramHandler {
             metrics.command('start');
             
             this.bot.sendMessage(msg.chat.id,
-                '👋 *Telegram-Antigravity Bridge v2.1*\n\n' +
+                '👋 *Telegram-Antigravity Bridge v2.2*\n\n' +
                 '📝 Gửi tin nhắn để chat với AI\n\n' +
                 '*Commands:*\n' +
                 '/folders - Chọn project\n' +
@@ -130,6 +138,13 @@ class TelegramHandler {
                 '*Quick Commands:*\n' +
                 '/fix, /explain, /test, /refactor\n' +
                 '/optimize, /docs, /review, /security\n\n' +
+                '*📚 Documentation Generator:*\n' +
+                '/readme - Tạo README.md\n' +
+                '/api\\_docs - Tạo API docs\n' +
+                '/changelog - Tạo CHANGELOG\n' +
+                '/diagram - Tạo architecture diagrams\n' +
+                '/project\\_summary - Tóm tắt project\n' +
+                '/dochelp - Xem chi tiết\n\n' +
                 '*History:*\n' +
                 '/history, /clear, /logs\n\n' +
                 '📎 Gửi file/ảnh để thêm vào context',
@@ -276,6 +291,54 @@ class TelegramHandler {
                 await this.handleChatMessage(msg.chat.id, prompt);
             });
         }
+
+        // Documentation Generator commands: /readme, /api-docs, /changelog, /diagram, /project-summary
+        const docCmds = ['readme', 'api-docs', 'changelog', 'diagram', 'project-summary'];
+        for (const cmd of docCmds) {
+            // Support both hyphen and underscore versions (Telegram doesn't allow hyphens)
+            const patterns = [
+                new RegExp(`^\\/${cmd}(?:\\s+([\\s\\S]+))?$`),
+                new RegExp(`^\\/${cmd.replace(/-/g, '_')}(?:\\s+([\\s\\S]+))?$`)
+            ];
+            
+            for (const pattern of patterns) {
+                this.bot.onText(pattern, async (msg, match) => {
+                    if (this.isDuplicate(msg.message_id)) return;
+                    if (!this.isAuthorized(msg.chat.id)) return;
+                    
+                    const context = match[1]?.trim() || '';
+                    const prompt = docsGenerator.getPrompt(cmd, context);
+                    
+                    logger.info(`/${cmd} from ${msg.chat.id}`);
+                    metrics.command(cmd);
+                    
+                    if (!prompt) {
+                        this.bot.sendMessage(msg.chat.id, `Unknown documentation command: /${cmd}`);
+                        return;
+                    }
+
+                    // Send info message
+                    await this.bot.sendMessage(msg.chat.id, 
+                        `📚 *${docsGenerator.getInfo(cmd)?.name || cmd}*\n\n` +
+                        `Đang phân tích project và tạo documentation...\n` +
+                        `⏱️ Quá trình này có thể mất 1-2 phút.`,
+                        { parse_mode: 'Markdown' }
+                    );
+
+                    // Process with the documentation prompt
+                    await this.handleChatMessage(msg.chat.id, prompt);
+                });
+            }
+        }
+
+        // /dochelp - Show documentation commands help
+        this.bot.onText(/^\/dochelp$/, (msg) => {
+            if (this.isDuplicate(msg.message_id)) return;
+            if (!this.isAuthorized(msg.chat.id)) return;
+            logger.info(`/dochelp from ${msg.chat.id}`);
+            
+            this.bot.sendMessage(msg.chat.id, docsGenerator.formatHelp(), { parse_mode: 'Markdown' });
+        });
 
         // /context - Show current context
         this.bot.onText(/^\/context$/, (msg) => {
